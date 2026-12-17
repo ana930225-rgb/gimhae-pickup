@@ -215,11 +215,13 @@ const f=n=>n.toLocaleString('ko-KR')+'원';
 const pr=r=>r[2]?f(r[1])+' ~ '+f(r[2]):f(r[1]);
 const sel=document.getElementById('reg'),res=document.getElementById('res'),go=document.getElementById('go');
 let dir='픽업';
-sel.innerHTML=R.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('');
+sel.innerHTML='<option value="">지역을 선택하세요</option>'+R.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('');
 document.querySelector('#tbl tbody').innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td>${pr(r)}</td></tr>`).join('');
 const extra=()=>($('bk')?(+$('f_seat').value*10000+$('f_via1').value*5000+$('f_via2').value*10000):0);
 const tot=r=>r[2]?f(r[1]+extra())+' ~ '+f(r[2]+extra()):f(r[1]+extra());
 function show(){
+  if(sel.value===''){res.innerHTML='<small>위에서 지역을 선택하면 요금이 나옵니다.</small>';$('open').disabled=true;$('open').style.opacity='.5';return}
+  $('open').disabled=false;$('open').style.opacity='';
   const r=R[sel.value];
   const way=dir==='픽업'?'김해공항 → '+r[0]:r[0]+' → 김해공항';
   res.innerHTML=`<small>${way} · 편도 · 통행료 포함</small><div class="price">${tot(r)}</div>`+(extra()?`<small>기본 ${pr(r)} + 추가 ${f(extra())}</small>`:'')+(r[2]?'<small>동네에 따라 요금이 달라집니다. 전화 주시면 정확히 알려 드립니다.</small>':'');
@@ -232,6 +234,7 @@ fill('f_car',8,'없음','개');fill('f_via1',3,'없음','곳');fill('f_via2',3,'
 function upd(){
   if(res.dataset.k!==undefined){}
 
+  if(sel.value==='')return;
   const r=R[sel.value],way=dir==='픽업'?'김해공항 → '+r[0]:r[0]+' → 김해공항';
   const v=id=>$(id).value, t=id=>$(id).selectedOptions[0].text;
   const L=[`[${dir}] 예약 문의드립니다.`,`구간: ${way}`,`예상 요금: ${tot(r)}`+(extra()?` (기본 ${pr(r)} + 추가 ${f(extra())})`:''),

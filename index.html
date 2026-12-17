@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김해공항 픽업·샌딩 서비스 · 스타리아 라운지 대형택시 예약</title>
+<meta name="description" content="김해공항 픽업·샌딩 전문. 스타리아 라운지 7인승·쏠라티, 정찰 요금. 전화·문자·카톡 010-2029-8289">
+<meta property="og:title" content="김해공항 픽업·샌딩 서비스">
+<meta property="og:description" content="공항에서 집 앞까지, VIP처럼. 정찰 요금 · 연중무휴 예약 010-2029-8289">
+<meta property="og:image" content="img/hero.webp">
+<meta name="theme-color" content="#1e1e21">
+<link rel="icon" href="img/favicon.png">
+<style>
+:root{--navy:#1e1e21;--navy2:#2b2b2f;--gold:#D4AF37;--ink:#1b2333;--mute:#667085;--bg:#f6f7fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-size:17px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(30,30,33,.94);backdrop-filter:blur(8px)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{color:#fff;font-weight:800;font-size:18px}.logo b{color:var(--gold)}
+nav{display:flex;gap:22px;align-items:center;color:#e6e1d3;font-size:15px}
+nav a:hover{color:var(--gold)}
+.btn{display:inline-block;background:var(--gold);color:#1a1405;font-weight:800;padding:12px 22px;border-radius:12px;border:0;cursor:pointer;font-size:16px}
+.btn.line{background:transparent;border:1.5px solid #fff;color:#fff}
+.hero{position:relative;color:#fff;background:linear-gradient(90deg,rgba(20,20,22,.55) 0%,rgba(20,20,22,.2) 55%,rgba(20,20,22,0) 100%),url(img/airport.jpg) center/cover,url(img/airport-m.jpg) center/cover,url(img/hero.webp) center/cover;padding:110px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.tag{color:var(--gold);font-size:14px;letter-spacing:.08em;font-weight:700}
+.hero h1,.hero p.sub,.hero .tag{text-shadow:0 2px 14px rgba(0,0,0,.65)}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.2;margin:12px 0 18px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p.sub{font-size:18px;color:#e6e1d3}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pills span{border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:99px;font-size:15px}
+.card{background:#fff;color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.card h2{font-size:20px;margin-bottom:14px}
+.band{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input[type=date],input[type=time],input[type=text]{width:100%;padding:12px;font-size:16px;border:1.5px solid #d6dbe6;border-radius:10px;background:#fff;font-family:inherit}
+.card .btn.line2{background:#fff;border:1.5px solid var(--navy);color:var(--navy)}
+[hidden]{display:none!important}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px 4px;white-space:nowrap;border-radius:10px;border:1.5px solid #d6dbe6;background:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+select{width:100%;padding:13px;font-size:17px;border:1.5px solid #d6dbe6;border-radius:10px;background:#fff}
+.result{margin-top:16px;background:var(--bg);border-radius:12px;padding:14px 16px;min-height:78px}
+.result .price{font-size:28px;font-weight:800;color:var(--navy)}
+.result small{color:var(--mute);display:block}
+.card .btn{width:100%;text-align:center;margin-top:14px}
+.trust{background:var(--navy2);color:#fff}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:22px 20px}
+.trust div{font-size:15px;text-align:center}.trust b{display:block;color:var(--gold);font-size:16px}
+section{padding:72px 0}
+section.alt{background:var(--bg)}
+h2.t{font-size:clamp(26px,3.5vw,36px);margin-bottom:8px}
+p.lead{color:var(--mute);margin-bottom:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:#fff;border-radius:16px;padding:24px;box-shadow:0 2px 14px rgba(20,30,60,.08)}
+.feat i{font-style:normal;font-size:30px}.feat h3{margin:8px 0 6px;font-size:19px}.feat p{color:var(--mute);font-size:15.5px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{background:#fff;border-radius:16px;padding:22px;counter-increment:s;box-shadow:0 2px 14px rgba(20,30,60,.08)}
+.step:before{content:counter(s);display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1a1405;font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+.step h3{font-size:18px}.step p{color:var(--mute);font-size:15px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 14px rgba(20,30,60,.08)}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid #eef0f5}
+th{background:var(--navy);color:#fff;font-size:15px}td:last-child{font-weight:800;text-align:right;white-space:nowrap}
+.note{color:var(--mute);font-size:14.5px;margin-top:12px}
+.cars{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.car{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 14px rgba(20,30,60,.08)}
+.car img{width:100%;height:240px;object-fit:cover;display:block}
+.car div{padding:18px 20px}.car h3{font-size:20px}.car p{color:var(--mute);font-size:15px}
+.faq details{background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:10px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
+.faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--mute);margin-top:8px;font-size:15.5px}
+.cta{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;text-align:center}
+.cta .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.cta p{color:#e6e1d3}
+footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-align:center}
+.fab{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.18);padding:10px;gap:8px}
+.fab a{flex:1;text-align:center;padding:13px;border-radius:12px;font-weight:800}
+.fab .c{background:var(--gold);color:#1a1405}.fab .m{background:var(--navy);color:#fff}
+@media(max-width:820px){
+ .hero{background:linear-gradient(rgba(20,20,22,.7),rgba(20,20,22,.1) 40%,rgba(20,20,22,.3) 60%,rgba(20,20,22,.85)),url(img/airport.jpg) 82% 62%/cover,url(img/hero.webp) center/cover}
+ .hero .band{display:block;width:100%;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);border:1px solid rgba(212,175,55,.5)}
+ .tabs button{font-size:15px}
+ nav a.hide{display:none}
+ .hero .wrap,.grid3,.cars,.steps{grid-template-columns:1fr}
+ .trust .wrap{grid-template-columns:1fr 1fr}
+ .fab{display:flex}
+ section{padding:54px 0}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a class="logo" href="#top">김해공항 <b>픽업·샌딩</b></a>
+ <nav><a class="hide" href="#price">요금표</a><a class="hide" href="#how">이용방법</a><a class="hide" href="#cars">차량</a><a class="btn" href="tel:01020298289" style="padding:8px 16px;font-size:15px">전화 예약</a></nav>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+ <div>
+  <div class="tag">VIP 대형택시 · 김해공항 ⇄ 전 지역</div>
+  <h1>김해공항 픽업·샌딩,<br><em>VIP처럼 편안하게.</em></h1>
+  <p class="sub">정해진 요금, 숨은 비용 없음.<br>공항에서 집 앞까지 <b style="color:var(--gold)">편안하게 모십니다.</b></p>
+  <div class="pills"><span>통행료 포함</span><span>스타리아 라운지 7인승 · 쏠라티</span><span>연중무휴 예약</span></div>
+ </div>
+ <img class="band" src="img/airport-band.jpg" alt="김해공항 앞 스타리아 라운지">
+ <div class="card">
+  <h2>어디로 가세요?</h2>
+  <div class="tabs"><button class="on" data-d="픽업">픽업 (공항 도착)</button><button data-d="샌딩">샌딩 (공항 가기)</button></div>
+  <label for="reg">지역 선택 (김해공항 기준)</label>
+  <select id="reg"></select>
+  <div class="result" id="res"></div>
+  <button class="btn" id="open" type="button">이 요금으로 예약하기</button>
+  <form id="bk" hidden>
+   <div class="row2"><div><label for="f_date">날짜</label><input type="date" id="f_date"></div><div><label for="f_time">시간</label><input type="time" id="f_time"></div></div>
+   <label for="f_addr">상세 주소 (출발·도착지)</label><input type="text" id="f_addr" placeholder="예: 거제 옥포 ○○아파트 101동">
+   <div class="row2"><div><label for="f_ppl">인원</label><select id="f_ppl"></select></div><div><label for="f_car">캐리어</label><select id="f_car"></select></div></div>
+   <div class="row2"><div><label for="f_golf">골프백</label><select id="f_golf"></select></div><div><label for="f_bag">일반짐</label><select id="f_bag"></select></div></div>
+   <div class="row2"><div><label for="f_stl">유모차</label><select id="f_stl"><option>없음</option><option>있음</option></select></div><div><label for="f_seat">카시트 장착</label><select id="f_seat"><option value="0">필요 없음</option><option value="1">장착 (+10,000원)</option></select></div></div>
+   <div class="row2"><div><label for="f_via1">경유지 · 같은 동선 (+5,000원/곳)</label><select id="f_via1"></select></div><div><label for="f_via2">경유지 · 돌아가는 (+10,000원/곳)</label><select id="f_via2"></select></div></div>
+   <label for="f_memo">전달할 내용 (선택)</label><input type="text" id="f_memo" placeholder="예: 항공편명, 경유지 등">
+   <a class="btn" id="go" href="sms:01020298289">문자로 예약 보내기</a>
+   <a class="btn line2" href="tel:01020298289">전화로 예약하기</a>
+   <p class="note">문자 창이 열리면 내용을 확인하고 보내기만 누르세요.</p>
+  </form>
+ </div>
+</div></div>
+
+<div class="trust"><div class="wrap">
+ <div><b>정찰 요금</b>미리 알려드린 그대로</div>
+ <div><b>집 앞까지</b>문 앞에서 문 앞까지</div>
+ <div><b>프리미엄 차량</b>스타리아 라운지 · 쏠라티</div>
+ <div><b>연중무휴</b>전화·문자·카톡 예약</div>
+</div></div>
+
+<section id="why"><div class="wrap">
+ <h2 class="t">왜 픽업·샌딩 서비스일까요?</h2>
+ <p class="lead">짐 많은 가족, 이른 새벽 비행기, 부모님 모시는 길. 편하게 가는 방법입니다.</p>
+ <div class="grid3">
+  <div class="feat"><i>🛬</i><h3>도착장 앞 대기</h3><p>기사님이 이름표를 들고 도착장에서 기다립니다. 짐을 함께 실어 드립니다.</p></div>
+  <div class="feat"><i>🏠</i><h3>집 앞까지 한 번에</h3><p>환승 없이 문 앞에서 문 앞까지. 큰 캐리어·유모차·골프백도 걱정 없습니다.</p></div>
+  <div class="feat"><i>⏰</i><h3>새벽 출발도 OK</h3><p>이른 비행기는 새벽 출발로 미리 배차해 드립니다. 늦을 걱정 없습니다.</p></div>
+ </div>
+</div></section>
+
+<section class="alt" id="price"><div class="wrap">
+ <h2 class="t">지역별 요금표</h2>
+ <p class="lead">김해공항 기준 편도 요금입니다. 차량 1대 기준, 통행료 포함.</p>
+ <table id="tbl"><thead><tr><th>지역</th><th>요금</th></tr></thead><tbody></tbody></table>
+ <p class="note">※ 추가 탑승지(진행 방향 경유 1곳) +5,000원, 크게 돌아가는 경유 +10,000원. 표에 없는 지역은 전화·문자로 문의해 주세요.</p>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <h2 class="t">이용 방법</h2>
+ <p class="lead">예약은 1분이면 끝납니다.</p>
+ <div class="steps">
+  <div class="step"><h3>연락</h3><p>전화·문자·카톡으로 날짜, 시간, 출발·도착지를 알려 주세요.</p></div>
+  <div class="step"><h3>요금 안내</h3><p>정해진 요금을 먼저 알려 드립니다.</p></div>
+  <div class="step"><h3>배차 확정</h3><p>기사님 성함·차량번호를 문자로 보내 드립니다.</p></div>
+  <div class="step"><h3>탑승</h3><p>약속한 장소에서 만나 편안하게 이동합니다.</p></div>
+ </div>
+</div></section>
+
+<section class="alt" id="cars"><div class="wrap">
+ <h2 class="t">차량 안내</h2>
+ <p class="lead">스타리아 라운지 7인승과 쏠라티를 운행합니다.</p>
+ <div class="cars">
+  <div class="car"><img src="img/van.webp" alt="스타리아 라운지"><div><h3>스타리아 라운지 7인승</h3><p>넓은 독립 시트, 캐리어 여러 개 적재. 가족·소규모 일행에 알맞습니다.</p></div></div>
+  <div class="car"><img src="img/solati.webp" alt="쏠라티"><div><h3>쏠라티</h3><p>단체·많은 짐에 알맞은 대형 차량입니다. 인원을 알려 주시면 안내해 드립니다.</p></div></div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+ <h2 class="t" style="margin-bottom:24px">자주 묻는 질문</h2>
+  <details><summary>요금에 통행료가 포함인가요?</summary><p>네, 안내해 드린 요금은 통행료 포함입니다.</p></details>
+ <details><summary>중간에 들를 곳이 있어요.</summary><p>진행 방향 경유 1곳당 +5,000원, 크게 돌아가면 +10,000원입니다. 예약 때 말씀해 주세요.</p></details>
+ <details><summary>예약은 언제까지 해야 하나요?</summary><p>미리 예약하실수록 확실합니다. 급하신 경우도 전화 주시면 가능 여부를 바로 알려 드립니다.</p></details>
+</div></section>
+
+<section class="cta"><div class="wrap">
+ <h2 class="t">지금 예약하세요</h2>
+ <p>전화·문자·카톡 <b style="color:var(--gold);font-size:22px">010-2029-8289</b> · 연중무휴</p>
+ <div class="row"><a class="btn" href="tel:01020298289">전화하기</a><a class="btn line" href="sms:01020298289">문자 보내기</a></div>
+</div></section>
+
+<footer><div class="wrap">김해공항대형밴 콜센타24 · 김해공항 픽업·샌딩 서비스<br>대표전화 010-2029-8289</div></footer>
+
+<div class="fab"><a class="c" href="tel:01020298289">📞 전화 예약</a><a class="m" href="sms:01020298289">💬 문자</a></div>
+
+<script>
+const R=[
+["거제 옥포·고현",150000],["거제 장평·상동·수월·아주",160000],["거제 일운·지세포",170000],["거제 동부·남부·거제면",180000],
+["창원 (구간별)",75000,90000],["진해 (구간별)",65000,80000],["양산 (구간별)",80000,100000],["울산 (구간별)",140000,170000],
+["진주 (구간별)",150000,170000],["사천",180000],["삼천포",220000],["하동",220000],["밀양",120000,130000],
+["대구 (구간별)",150000,220000],["포항 (구간별)",190000,250000],["영천",220000],["구미",240000],["김천",260000],
+["순천",260000],["광양",240000],["여수",280000],["목포 (구간별)",370000,390000],["안동 (구간별)",320000,340000]
+];
+const f=n=>n.toLocaleString('ko-KR')+'원';
+const pr=r=>r[2]?f(r[1])+' ~ '+f(r[2]):f(r[1]);
+const sel=document.getElementById('reg'),res=document.getElementById('res'),go=document.getElementById('go');
+let dir='픽업';
+sel.innerHTML=R.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('');
+document.querySelector('#tbl tbody').innerHTML=R.map(r=>`<tr><td>${r[0]}</td><td>${pr(r)}</td></tr>`).join('');
+const extra=()=>($('bk')?(+$('f_seat').value*10000+$('f_via1').value*5000+$('f_via2').value*10000):0);
+const tot=r=>r[2]?f(r[1]+extra())+' ~ '+f(r[2]+extra()):f(r[1]+extra());
+function show(){
+  const r=R[sel.value];
+  const way=dir==='픽업'?'김해공항 → '+r[0]:r[0]+' → 김해공항';
+  res.innerHTML=`<small>${way} · 편도 · 통행료 포함</small><div class="price">${tot(r)}</div>`+(extra()?`<small>기본 ${pr(r)} + 추가 ${f(extra())}</small>`:'')+(r[2]?'<small>동네에 따라 요금이 달라집니다. 전화 주시면 정확히 알려 드립니다.</small>':'');
+  upd();
+}
+const $=id=>document.getElementById(id);
+const fill=(id,max,z,unit)=>{$(id).innerHTML=Array.from({length:max+1},(_,i)=>`<option value="${i}">${i===0&&z?z:i+unit}</option>`).join('')};
+fill('f_ppl',10,'','명');$('f_ppl').remove(0);$('f_ppl').value='2';
+fill('f_car',8,'없음','개');fill('f_via1',3,'없음','곳');fill('f_via2',3,'없음','곳');fill('f_golf',6,'없음','개');fill('f_bag',8,'없음','개');
+function upd(){
+  if(res.dataset.k!==undefined){}
+
+  const r=R[sel.value],way=dir==='픽업'?'김해공항 → '+r[0]:r[0]+' → 김해공항';
+  const v=id=>$(id).value, t=id=>$(id).selectedOptions[0].text;
+  const L=[`[${dir}] 예약 문의드립니다.`,`구간: ${way}`,`예상 요금: ${tot(r)}`+(extra()?` (기본 ${pr(r)} + 추가 ${f(extra())})`:''),
+   `날짜: ${v('f_date')||'(미정)'} / 시간: ${v('f_time')||'(미정)'}`,
+   `상세 주소: ${v('f_addr')||'(미정)'}`,
+   `인원: ${t('f_ppl')}`,`캐리어: ${t('f_car')}`,`골프백: ${t('f_golf')}`,`일반짐: ${t('f_bag')}`,
+   `유모차: ${t('f_stl')}`,`카시트 장착: ${t('f_seat')}`,`경유지 같은 동선: ${t('f_via1')} / 돌아가는: ${t('f_via2')}`];
+  if(v('f_memo'))L.push(`전달 내용: ${v('f_memo')}`);
+  $('go').href='sms:01020298289?body='+encodeURIComponent(L.join('\n'));
+}
+$('open').onclick=()=>{$('bk').hidden=false;$('open').hidden=true;upd();$('bk').scrollIntoView({block:'nearest',behavior:'smooth'})};
+$('bk').addEventListener('input',()=>{show()});
+sel.onchange=show;
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');dir=b.dataset.d;show();
+});
+show();
+</script>
+</body>
+</html>

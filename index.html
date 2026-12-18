@@ -94,7 +94,8 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
 .inner figcaption{padding:16px 20px;word-break:keep-all}
 .inner b{display:block;font-size:18px}
 .inner span{color:var(--mute);font-size:15px}
-@media(max-width:820px){.inner{grid-template-columns:1fr}.inner figure{grid-column:auto}}
+.inner figure:nth-child(n+7){grid-column:span 3}.inner figure:nth-child(n+7) img{aspect-ratio:1/1}
+@media(max-width:820px){.inner{grid-template-columns:1fr}.inner figure,.inner figure:nth-child(n+7){grid-column:auto}}
 @media(max-width:820px){
  #review-list{grid-template-columns:1fr}
  .hero{background:linear-gradient(rgba(20,20,22,.7),rgba(20,20,22,.1) 40%,rgba(20,20,22,.3) 60%,rgba(20,20,22,.85)),url(img/airport.jpg) 82% 62%/cover,url(img/hero.webp) center/cover}
@@ -194,6 +195,8 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
   <figure><img loading="lazy" src="img/in-7-front.jpg" alt="앞좌석에서 뒤로 바라본 스타리아 라운지 실내"><figcaption><b>앞에서 본 실내</b><span>운전석·조수석부터 맨 뒷좌석까지, 넓고 여유로운 7인승입니다.</span></figcaption></figure>
   <figure><img loading="lazy" src="img/in-5-trunk.jpg?v=2" alt="스타리아 라운지 넉넉한 짐칸"><figcaption><b>넉넉한 짐칸</b><span>뒤쪽 공간이 넓어 캐리어와 큰 짐을 싣기 좋습니다.</span></figcaption></figure>
   <figure><img loading="lazy" src="img/in-6-step.jpg" alt="스타리아 라운지 옆문 자동 발판"><figcaption><b>타고 내리기 편한 발판</b><span>옆문 아래 발판이 있어 어르신과 아이도 편하게 오르내립니다.</span></figcaption></figure>
+  <figure><img loading="lazy" src="img/in-8-golf.jpg" alt="짐칸에 캐리어와 여행 가방을 가득 실은 모습"><figcaption><b>여행 가방도 가득</b><span>캐리어와 여행 가방을 함께 실은 실제 모습입니다.</span></figcaption></figure>
+  <figure><img loading="lazy" src="img/in-9-night.jpg" alt="밤에 짐칸에 캐리어를 실은 모습"><figcaption><b>밤 비행기 짐도 든든하게</b><span>늦은 시간에도 큰 캐리어를 안전하게 실어 드립니다.</span></figcaption></figure>
  </div>
 </div></section>
 

@@ -5,7 +5,7 @@
 <meta name="naver-site-verification" content="43fb388c5d98ae8668fa18a364d5f974577cd9d3" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>김해공항 픽업·샌딩 서비스 · 스타리아 라운지 대형택시 예약</title>
-<meta name="description" content="김해공항 픽업·샌딩 전문. 스타리아 라운지 7인승·쏠라티, 예약한 요금 그대로. 전화·문자·카톡 010-2029-8289">
+<meta name="description" content="김해공항 픽업·샌딩 전문. 스타리아 라운지 7인승·벤츠 스프린터·쏠라티, 예약한 요금 그대로. 전화·문자·카톡 010-2029-8289">
 <meta property="og:title" content="김해공항 픽업·샌딩 서비스">
 <meta property="og:description" content="공항에서 집 앞까지, 귀하게 모시겠습니다. 예약한 요금 그대로 · 연중무휴 예약 010-2029-8289">
 <meta property="og:image" content="https://xn--ob0bnye03cteo3gamb.store/img/airport.jpg">
@@ -69,7 +69,14 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;ove
 th,td{padding:13px 16px;text-align:left;border-bottom:1px solid #eef0f5}
 th{background:var(--navy);color:#fff;font-size:15px}td:last-child{font-weight:800;text-align:right;white-space:nowrap}
 .note{color:var(--mute);font-size:14.5px;margin-top:12px}
-.cars{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.car p,.car h3{word-break:keep-all}
+.car.vip{background:var(--navy);color:#fff;border-bottom:3px solid var(--gold)}
+.car.vip h3{color:var(--gold)}.car.vip p{color:#e6e1d3}
+.car.vip dl{margin-top:14px;border-top:1px solid rgba(212,175,55,.45)}
+.car.vip dl .r{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.car.vip dt{font-size:16px;color:#e6e1d3}.car.vip dd{font-size:21px;font-weight:800}
+.car.vip small{display:block;margin-top:10px;font-size:14px;color:#c9c3b3}
 .car{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 14px rgba(20,30,60,.08)}
 .car img{width:100%;height:240px;object-fit:cover;display:block}
 .car div{padding:18px 20px}.car h3{font-size:20px}.car p{color:var(--mute);font-size:15px}
@@ -107,6 +114,7 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
  .hero .band{display:block;width:100%;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);border:1px solid rgba(212,175,55,.5)}
  .tabs button{font-size:15px}
  nav a.hide{display:none}
+ .car.vip img{height:300px}
  .hero .wrap,.grid3,.cars,.steps{grid-template-columns:1fr}
  .trust .wrap{grid-template-columns:1fr 1fr}
  .fab{display:flex}
@@ -144,7 +152,7 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
   <div class="tag">VIP 대형택시 · 김해공항 ⇄ 전 지역</div>
   <h1>김해공항 픽업·샌딩,<br><em>귀하게 모시겠습니다.</em></h1>
   <p class="sub">예약한 요금 그대로, 숨은 비용 없음.<br>공항에서 집 앞까지 <b style="color:var(--gold)">편안하게 모십니다.</b></p>
-  <div class="pills"><span>통행료 포함</span><span>스타리아 라운지 7인승 · 쏠라티</span><span>연중무휴 예약</span></div>
+  <div class="pills"><span>통행료 포함</span><span>스타리아 라운지 7인승 · 벤츠 스프린터 · 쏠라티</span><span>연중무휴 예약</span></div>
  </div>
  <img class="band" src="img/airport-band.jpg" alt="김해공항 앞 스타리아 라운지">
  <div class="card">
@@ -173,7 +181,7 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
 <div class="trust"><div class="wrap">
  <div><b>예약 요금 그대로</b>안내해 드린 금액 그대로</div>
  <div><b>집 앞까지</b>문 앞에서 문 앞까지</div>
- <div><b>프리미엄 차량</b>스타리아 라운지 · 쏠라티</div>
+ <div><b>프리미엄 차량</b>스타리아 라운지 · 벤츠 스프린터 · 쏠라티</div>
  <div><b>연중무휴</b>전화·문자·카톡 예약</div>
 </div></div>
 
@@ -191,7 +199,7 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
  <h2 class="t">지역별 요금표</h2>
  <p class="lead">김해공항 기준 편도 요금입니다. 차량 1대 기준, 통행료 포함.</p>
  <table id="tbl"><thead><tr><th>지역</th><th>요금</th></tr></thead><tbody></tbody></table>
- <p class="note">※ 추가 탑승지(진행 방향 경유 1곳) +5,000원, 크게 돌아가는 경유 +10,000원. 표에 없는 지역은 전화·문자로 문의해 주세요.</p>
+ <p class="note">※ 추가 탑승지(진행 방향 경유 1곳) +5,000원, 크게 돌아가는 경유 +10,000원. 표에 없는 지역은 전화·문자로 문의해 주세요.<br>※ 벤츠 스프린터 요금은 <a href="#cars" style="text-decoration:underline">차량 안내</a>에서 확인해 주세요.</p>
 </div></section>
 
 <section id="how"><div class="wrap">
@@ -207,9 +215,10 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
 
 <section class="alt" id="cars"><div class="wrap">
  <h2 class="t">차량 안내</h2>
- <p class="lead">스타리아 라운지 7인승과 쏠라티를 운행합니다.</p>
+ <p class="lead">스타리아 라운지 7인승, 벤츠 스프린터 11인승, 쏠라티를 운행합니다.</p>
  <div class="cars">
   <div class="car"><img src="img/van.webp" alt="스타리아 라운지"><div><h3>스타리아 라운지 7인승</h3><p>넓은 독립 시트, 캐리어 여러 개 적재. 가족·소규모 일행에 알맞습니다.</p></div></div>
+  <div class="car vip"><img src="img/sprinter-front.webp" alt="검정 벤츠 스프린터 정면" style="object-position:50% 62%"><div><h3>벤츠 스프린터 11인승</h3><p>전 좌석 의전석으로 모십니다. 기사님 포함 11인승, 골프는 8명까지 한 차로 이동합니다.</p><dl><div class="r"><dt>대구 지역</dt><dd>39만 원</dd></div><div class="r"><dt>안동</dt><dd>55만 원</dd></div></dl><small>김해공항 편도 기준, 통행료 포함</small></div></div>
   <div class="car"><img src="img/solati.webp" alt="쏠라티"><div><h3>쏠라티</h3><p>단체·많은 짐에 알맞은 대형 차량입니다. 인원을 알려 주시면 안내해 드립니다.</p></div></div>
  </div>
  <h3 class="inner-t">차량 실내·발판</h3>
@@ -222,6 +231,12 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
   <figure><img loading="lazy" src="img/in-6-step.jpg" alt="스타리아 라운지 옆문 자동 발판"><figcaption><b>타고 내리기 편한 발판</b><span>옆문 아래 발판이 있어 어르신과 아이도 편하게 오르내립니다.</span></figcaption></figure>
   <figure><img loading="lazy" src="img/in-8-golf.jpg" alt="짐칸에 캐리어와 여행 가방을 가득 실은 모습"><figcaption><b>여행 가방도 가득</b><span>캐리어와 여행 가방을 함께 실은 실제 모습입니다.</span></figcaption></figure>
   <figure><img loading="lazy" src="img/in-9-night.jpg" alt="밤에 짐칸에 캐리어를 실은 모습"><figcaption><b>밤 비행기 짐도 든든하게</b><span>늦은 시간에도 큰 캐리어를 안전하게 실어 드립니다.</span></figcaption></figure>
+ </div>
+ <h3 class="inner-t">벤츠 스프린터 실내</h3>
+ <div class="inner">
+  <figure><img loading="lazy" src="img/sprinter-door.webp" alt="열린 옆문으로 보이는 벤츠 스프린터 의전석" style="object-position:50% 62%"><figcaption><b>전 좌석 의전석</b><span>어느 자리에 앉아도 의전석입니다.</span></figcaption></figure>
+  <figure><img loading="lazy" src="img/sprinter-seat.webp" alt="팔걸이가 있는 아이보리 가죽 의전석"><figcaption><b>팔걸이 독립 좌석</b><span>한 자리씩 나뉘어 편히 앉아 가세요.</span></figcaption></figure>
+  <figure><img loading="lazy" src="img/sprinter-ceiling.webp" alt="천장 조명이 켜진 벤츠 스프린터 실내"><figcaption><b>은은한 천장 조명</b><span>귀한 손님을 모시는 자리에 어울립니다.</span></figcaption></figure>
  </div>
 </div></section>
 

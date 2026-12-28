@@ -79,7 +79,7 @@ th{background:var(--navy);color:#fff;font-size:15px}td:last-child{font-weight:80
 .car.vip small{display:block;margin-top:10px;font-size:14px;color:#c9c3b3}
 .car{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 14px rgba(20,30,60,.08)}
 .car img{width:100%;height:240px;object-fit:cover;display:block}
-.car.vip img{box-sizing:border-box;padding:12px 12px 14px;object-fit:contain;object-position:50% 100%;background:radial-gradient(ellipse 44% 3.5% at 50% 95%,rgba(0,0,0,.9),transparent),linear-gradient(transparent 72%,rgba(255,255,255,.07) 90%,transparent),radial-gradient(ellipse 75% 60% at 50% 50%,#45454c,#1e1e21 100%),#1e1e21}
+@media(min-width:421px) and (max-width:820px){.car.vip img{object-fit:contain;background:#e8e9eb}}
 .car div{padding:18px 20px}.car h3{font-size:20px}.car p{color:var(--mute);font-size:15px}
 .faq details{background:#fff;border-radius:12px;padding:16px 20px;margin-bottom:10px;box-shadow:0 2px 10px rgba(20,30,60,.06)}
 .faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--mute);margin-top:8px;font-size:15.5px}
@@ -120,7 +120,6 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
  .hero .band{display:block;width:100%;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);border:1px solid rgba(212,175,55,.5)}
  .tabs button{font-size:15px}
  nav a.hide{display:none}
- .car.vip img{height:300px}
  .hero .wrap,.grid3,.cars,.steps{grid-template-columns:1fr}
  .trust .wrap{grid-template-columns:1fr 1fr}
  .fab{display:flex}
@@ -224,7 +223,7 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
  <p class="lead">스타리아 라운지 7인승, 벤츠 스프린터 11인승, 쏠라티를 운행합니다.</p>
  <div class="cars">
   <div class="car"><img src="img/van.webp" alt="스타리아 라운지"><div><h3>스타리아 라운지 7인승</h3><p>넓은 독립 시트, 캐리어 여러 개 적재. 가족·소규모 일행에 알맞습니다.</p></div></div>
-  <div class="car vip"><img src="img/sprinter-front.webp?v=2" alt="검정 벤츠 스프린터 정면"><div><h3>벤츠 스프린터 11인승</h3><p>전 좌석 의전석으로 모십니다. 기사님 포함 11인승, 골프는 8명까지 한 차로 이동합니다.</p><dl><div class="r"><dt>대구 지역</dt><dd>39만 원</dd></div><div class="r"><dt>안동</dt><dd>55만 원</dd></div></dl><small>김해공항 편도 기준, 통행료 포함</small></div></div>
+  <div class="car vip"><img src="img/sprinter-front.webp?v=3" alt="검정 벤츠 스프린터 정면"><div><h3>벤츠 스프린터 11인승</h3><p>전 좌석 의전석으로 모십니다. 기사님 포함 11인승, 골프는 8명까지 한 차로 이동합니다.</p><dl><div class="r"><dt>대구 지역</dt><dd>39만 원</dd></div><div class="r"><dt>안동</dt><dd>55만 원</dd></div></dl><small>김해공항 편도 기준, 통행료 포함</small></div></div>
   <div class="car"><img src="img/solati.webp" alt="쏠라티"><div><h3>쏠라티</h3><p>단체·많은 짐에 알맞은 대형 차량입니다. 인원을 알려 주시면 안내해 드립니다.</p></div></div>
  </div>
  <h3 class="inner-t">차량 실내·발판</h3>
@@ -240,9 +239,9 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
  </div>
  <h3 class="inner-t">벤츠 스프린터 실내</h3>
  <div class="inner">
-  <figure><img loading="lazy" src="img/sprinter-door.webp?v=2" alt="열린 옆문으로 보이는 벤츠 스프린터 의전석" style="object-position:50% 62%"><figcaption><b>전 좌석 의전석</b><span>어느 자리에 앉아도 의전석입니다.</span></figcaption></figure>
-  <figure><img loading="lazy" src="img/sprinter-seat.webp?v=2" alt="팔걸이가 있는 아이보리 가죽 의전석"><figcaption><b>팔걸이 독립 좌석</b><span>한 자리씩 나뉘어 편히 앉아 가세요.</span></figcaption></figure>
-  <figure><img loading="lazy" src="img/sprinter-ceiling.webp?v=2" alt="천장 조명이 켜진 벤츠 스프린터 실내"><figcaption><b>은은한 천장 조명</b><span>귀한 손님을 모시는 자리에 어울립니다.</span></figcaption></figure>
+  <figure><img loading="lazy" src="img/sprinter-door.webp?v=3" alt="열린 옆문으로 보이는 벤츠 스프린터 의전석" style="object-position:50% 62%"><figcaption><b>전 좌석 의전석</b><span>어느 자리에 앉아도 의전석입니다.</span></figcaption></figure>
+  <figure><img loading="lazy" src="img/sprinter-seat.webp?v=3" alt="팔걸이가 있는 아이보리 가죽 의전석"><figcaption><b>팔걸이 독립 좌석</b><span>한 자리씩 나뉘어 편히 앉아 가세요.</span></figcaption></figure>
+  <figure><img loading="lazy" src="img/sprinter-ceiling.webp?v=3" alt="천장 조명이 켜진 벤츠 스프린터 실내"><figcaption><b>은은한 천장 조명</b><span>귀한 손님을 모시는 자리에 어울립니다.</span></figcaption></figure>
  </div>
 </div></section>
 

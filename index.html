@@ -39,7 +39,7 @@ nav a:hover{color:var(--gold)}
 .card h2{font-size:20px;margin-bottom:14px}
 .band{display:none}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-input[type=date],input[type=time],input[type=text]{width:100%;padding:12px;font-size:16px;border:1.5px solid #d6dbe6;border-radius:10px;background:#fff;font-family:inherit}
+input[type=date],input[type=time],input[type=text],input[type=tel]{width:100%;padding:12px;font-size:16px;border:1.5px solid #d6dbe6;border-radius:10px;background:#fff;font-family:inherit}
 .card .btn.line2{background:#fff;border:1.5px solid var(--navy);color:var(--navy)}
 [hidden]{display:none!important}
 .tabs{display:flex;gap:8px;margin-bottom:14px}
@@ -175,10 +175,15 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
    <div class="row2"><div><label for="f_golf">골프백</label><select id="f_golf"></select></div><div><label for="f_bag">일반짐</label><select id="f_bag"></select></div></div>
    <div class="row2"><div><label for="f_stl">유모차</label><select id="f_stl"><option>없음</option><option>있음</option></select></div><div><label for="f_seat">카시트 장착</label><select id="f_seat"><option value="0">필요 없음</option><option value="1">장착 (+10,000원)</option></select></div></div>
    <div class="row2"><div><label for="f_via1">경유지 · 같은 동선 (+5,000원/곳)</label><select id="f_via1"></select></div><div><label for="f_via2">경유지 · 돌아가는 (+10,000원/곳)</label><select id="f_via2"></select></div></div>
-   <label for="f_memo">전달할 내용 (선택)</label><input type="text" id="f_memo" placeholder="예: 항공편명, 경유지 등">
-   <a class="btn" id="go" href="sms:01020298289">문자로 예약 보내기</a>
+   <label for="f_memo">전달할 내용 (선택)</label><input type="text" id="f_memo" placeholder="예: 경유지 위치 등">
+   <div class="row2"><div><label for="f_phone">연락처 (필수)</label><input type="tel" id="f_phone" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="010-0000-0000"></div><div><label for="f_flight">비행기 편명</label><input type="text" id="f_flight" maxlength="30" placeholder="예: KE1402"></div></div>
+   <label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="f_agree" style="width:22px;height:22px;flex:none;margin:0"><span><b>개인정보 수집·이용에 동의해요 (필수)</b><br>받는 것: 전화번호, 이동 정보, 주소 · 쓰는 곳: 예약 상담 연락 · 보관: 상담이 끝나고 1년 뒤 삭제</span></label>
+   <button class="btn" id="send" type="button">예약 문의 보내기</button>
+   <p class="note" id="send_status" role="status" aria-live="polite"></p>
+   <div id="send_reply" hidden style="white-space:pre-line;border:1.5px solid var(--navy);border-radius:12px;padding:16px;margin-top:8px;font-size:17px;line-height:1.8;background:#fff;color:var(--navy)"></div>
+   <a class="btn line2" id="go" href="sms:01020298289">문자로 예약 보내기</a>
    <a class="btn line2" href="tel:01020298289">전화로 예약하기</a>
-   <p class="note">문자 창이 열리면 내용을 확인하고 보내기만 누르세요.</p>
+   <p class="note">문자로 보내실 때는 문자 창이 열리면 보내기만 누르세요.</p>
   </form>
  </div>
 </div></div>
@@ -318,6 +323,33 @@ function upd(){
   smsUrl='sms:01020298289?body='+encodeURIComponent(L.join('\n'));
 }
 $('go').onclick=e=>{e.preventDefault();location.href=smsUrl};
+// 예약 문의 보내기: 콜센터에 알리고, 손님 화면에는 접수 안내를 바로 보여 줘요.
+$('send').onclick=()=>{
+  const say=(t,bad)=>{$('send_status').textContent=t;$('send_status').style.color=bad?'#A2462E':'#2E6B3A'};
+  const v=id=>$(id).value.trim(), t=id=>$(id).selectedOptions[0].text;
+  if(sel.value===''){say('지역을 먼저 선택해 주세요.',true);return}
+  if(!/^0\d{8,10}$/.test(v('f_phone').replace(/\D/g,''))){say('전화번호를 다시 확인해 주세요.',true);$('f_phone').focus();return}
+  if(!$('f_agree').checked){say('개인정보 수집·이용에 동의해 주세요.',true);$('f_agree').focus();return}
+  const r=R[sel.value], from=dir==='픽업'?'김해공항':r[0], to=dir==='픽업'?r[0]:'김해공항';
+  const n=x=>(x+extra()).toLocaleString('ko-KR');
+  const price=(r[2]?n(r[1])+'~'+n(r[2]):n(r[1]))+'원';
+  const bags=[['캐리어','f_car'],['골프백','f_golf'],['일반짐','f_bag']].filter(x=>$(x[1]).value!=='0').map(x=>x[0]+' '+t(x[1])).join(', ');
+  const memo=[v('f_addr')&&'상세 주소: '+v('f_addr'),$('f_stl').value==='있음'&&'유모차 있음',$('f_seat').value!=='0'&&'카시트 장착',
+    $('f_via1').value!=='0'&&'경유(같은 동선) '+t('f_via1'),$('f_via2').value!=='0'&&'경유(돌아가는) '+t('f_via2'),v('f_memo')].filter(Boolean).join(' / ');
+  const flight=v('f_flight');
+  const guide=['문의가 접수됐습니다.','연락처: '+v('f_phone'),from+' → '+to+' · '+t('f_ppl'),
+    '요금: '+price+' (편도, 통행료 포함)',flight&&'편명: '+flight,bags&&'짐: '+bags,
+    (!flight||!bags)&&'전화 때 알려 주세요: '+[!flight&&'비행기 편명',!bags&&'짐 개수'].filter(Boolean).join('·'),
+    '확인 전화 후 예약이 확정됩니다. 급하시면 010-2029-8289'].filter(Boolean).join('\n');
+  const btn=$('send');btn.disabled=true;btn.textContent='보내는 중…';say('');$('send_reply').hidden=true;
+  fetch('https://gimhaevan24-homepage.vercel.app/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({phone:v('f_phone'),ride_date:v('f_date'),ride_time:v('f_time'),origin:from,destination:to,passengers:$('f_ppl').value,
+      flight,luggage:bags,price,message:memo,agree:true,page_url:location.href})})
+    .then(x=>x.json().then(d=>x.ok&&d.ok))
+    .then(ok=>{if(ok){$('send_reply').textContent=guide;$('send_reply').hidden=false;say('')}else say('보내지 못했어요. 010-2029-8289로 전화 주세요.',true)})
+    .catch(()=>say('인터넷 연결이 불안정해요. 010-2029-8289로 전화 주세요.',true))
+    .then(()=>{btn.disabled=false;btn.textContent='예약 문의 보내기'});
+};
 $('open').onclick=()=>{$('bk').hidden=false;$('open').hidden=true;upd();$('bk').scrollIntoView({block:'nearest',behavior:'smooth'})};
 $('bk').addEventListener('input',()=>{show()});
 sel.onchange=show;

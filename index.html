@@ -358,7 +358,9 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
   b.classList.add('on');dir=b.dataset.d;show();
 });
 show();
-fetch('reviews.json',{cache:'no-cache'}).then(r=>r.json()).then(rows=>{
+// 후기는 GitHub에서 3시간마다 새로 받아요. 이 홈페이지는 Cloudflare에 있어서 GitHub 쪽 파일을 먼저 읽고, 안 되면 같이 올린 파일을 써요.
+const getRows=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+getRows('https://raw.githubusercontent.com/ana930225-rgb/gimhae-pickup/main/reviews.json').catch(()=>getRows('reviews.json')).then(rows=>{
   const box=$('review-list');
   rows.slice(0,6).forEach(r=>{
     const a=document.createElement('a');a.className='rv';a.href=r.link;a.target='_blank';a.rel='noopener';

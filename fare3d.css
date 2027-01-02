@@ -10,10 +10,11 @@
 .f3-hint[hidden]{display:none}
 .f3-side path{fill:#5b4a2a;stroke:none}
 .f3-land path.y,.f3-land path.n{stroke-width:calc(var(--u,1)*1);vector-effect:non-scaling-stroke;cursor:pointer}
-.f3-land path.y{fill:#E9D6A8;stroke:#8a6d33;transition:fill .15s}
-.f3-land path.y:hover{fill:#F7E8BE}
+.f3-land path.y{fill:#F2C65A;stroke:#7a5a17;transition:fill .15s}
+.f3-land path.y:hover{fill:#FFDD85}
 .f3-land path.n{fill:#C9C8C2;stroke:#8f938f}
-.f3-labels text{text-anchor:middle;font-weight:700;fill:#2b2210;paint-order:stroke;stroke:#F7EDD2;stroke-width:calc(var(--u,1)*3px);pointer-events:none}
+.f3-labels g{cursor:pointer}.f3-labels rect{fill:#fff;stroke:#0E1A2F;stroke-width:calc(var(--u,1)*1.5px)}.f3-labels g:hover rect{fill:#FFE9AE}
+.f3-labels text{text-anchor:middle;font-weight:800;fill:#0E1A2F}
 .f3-air{pointer-events:none}.f3-air circle{fill:#D2452F;stroke:#fff;stroke-width:calc(var(--u,1)*2px)}
 .f3-air text{font-weight:800;fill:#fff;paint-order:stroke;stroke:#0E1A2F;stroke-width:calc(var(--u,1)*4px)}
 .f3-pulse{animation:f3pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}

@@ -7,7 +7,9 @@ const xy = (lat, lon) => [(lon - 126.1) * 1000 / 3.5, (36.9 - lat) * K];
 const AIR = xy(35.179, 128.938);
 const VIEWS = [['부산·경남', 420, 385, 500, 340], ['대구·경북', 520, 110, 440, 340], ['광주·전남', 20, 490, 520, 360], ['대전', 230, 100, 360, 300], ['전체', 0, -260, 990, 1140]];
 const LINK = {해운대:'haeundae',진해:'jinhae',창원:'changwon',마산:'masan',양산:'yangsan',거제:'geoje',진주:'jinju',사천:'sacheon',삼천포:'samcheonpo',하동:'hadong',경주:'gyeongju',대구:'daegu',포항:'pohang',영천:'yeongcheon',구미:'gumi',안동:'andong',광양:'gwangyang',순천:'suncheon',여수:'yeosu',광주:'gwangju',목포:'mokpo'};
-const SHAPE = {삼천포:'사천'};
+// 땅이 작거나 섬으로 흩어져 잘 안 보이는 곳은 둥근 판으로 따로 표시한다 [위도, 경도]
+const SPOT = {삼천포:[34.93, 128.07], 여수:[34.76, 127.70], 목포:[34.81, 126.40]};
+const disc = (n, r) => { const [x, y] = xy(...SPOT[n]); return `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`; };
 const GROUPS = [['부산·경남', 0, ['김해 시내','해운대','진해','창원','마산','양산','밀양','거제','진주','사천','삼천포','하동','합천']], ['대구·경북·울산', 1, ['울산','경주','대구','포항','영천','구미','김천','안동','문경']], ['전라·대전', 2, ['광양','순천','여수','광주','목포','대전']], ['공항', 3, ['인천공항']]];
 const won = v => (v >= 1e4 ? Math.floor(v / 1e4) + '만' : '') + (v % 1e4 ? ' ' + (v % 1e4) / 1000 + '천' : '');
 const range = z => won(z.price) + (z.max > z.price ? '~' + won(z.max) : '') + '원';
@@ -34,11 +36,11 @@ const top = el('g', {transform: `scale(1 ${TILT})`}, land);
 const [ix, iy] = xy(37.46, 126.44);
 for (const r of GEO.concat({n: '인천공항', d: `M${ix - 20} ${iy}a20 20 0 1 0 40 0a20 20 0 1 0 -40 0Z`})) {
   el('path', {d: r.d, 'fill-rule': 'evenodd'}, side);
-  const p = el('path', {d: r.d, 'fill-rule': 'evenodd', class: FARES[r.n] || (r.n === '사천' && FARES.삼천포) ? 'y' : 'n', 'data-n': r.n === '-' ? '' : r.n}, top);
+  const p = el('path', {d: r.d, 'fill-rule': 'evenodd', class: FARES[r.n] ? 'y' : 'n', 'data-n': r.n === '-' ? '' : r.n}, top);
   if (r.n !== '-') shapes[r.n] = p;
 }
 const centers = {};
-const center = n => { if (!centers[n]) { const b = shapes[SHAPE[n] || n].getBBox(); centers[n] = {x: b.x + b.width / 2, y: b.y + b.height / 2, w: b.width, h: b.height}; } return centers[n]; };
+const center = n => { if (!centers[n]) { if (SPOT[n]) { const [x, y] = xy(...SPOT[n]); return centers[n] = {x, y, w: 40, h: 40}; } const b = shapes[n].getBBox(); centers[n] = {x: b.x + b.width / 2, y: b.y + b.height / 2, w: b.width, h: b.height}; } return centers[n]; };
 const air = el('g', {class: 'f3-air'}, svg);
 el('circle', {class: 'f3-pulse', cx: AIR[0], cy: AIR[1] * TILT, r: 7}, air);
 el('circle', {cx: AIR[0], cy: AIR[1] * TILT, r: 5}, air);
@@ -60,13 +62,15 @@ function paint() {
   airText.style.fontSize = 14 * u + 'px';
   labels.textContent = '';
   const used = [[AIR[0] - 8 * u, AIR[1] * TILT - 12 * u, AIR[0] + 90 * u, AIR[1] * TILT + 12 * u]];
-  for (const n in shapes) {
+  for (const n of [...new Set([...Object.keys(SPOT), ...Object.keys(shapes)])]) {
     if (!FARES[n] || n === sel) continue;
-    const c = center(n), x = c.x, y = c.y * TILT, w = n.length * 13 * u;
-    const r = [x - w / 2, y - 9 * u, x + w / 2, y + 9 * u];
+    const c = center(n), x = c.x, y = c.y * TILT, w = (n.length * 13 + 14) * u;
+    const r = [x - w / 2, y - 12 * u, x + w / 2, y + 12 * u];
     if (used.some(t => r[0] < t[2] && t[0] < r[2] && r[1] < t[3] && t[1] < r[3])) continue;
     used.push(r);
-    const t = el('text', {x, y: y + 4 * u}, labels); t.textContent = n; t.style.fontSize = 13 * u + 'px';
+    const g = el('g', {'data-n': n}, labels);
+    el('rect', {x: r[0], y: r[1], width: w, height: 24 * u, rx: 12 * u, 'data-n': n}, g);
+    const t = el('text', {x, y: y + 4.5 * u, 'data-n': n}, g); t.textContent = n; t.style.fontSize = 13 * u + 'px';
   }
 }
 function fly(to) {
@@ -93,12 +97,12 @@ function land0() { plane.style.display = shade.style.display = 'none'; route.set
 
 function rise(fly_ = true) {
   cancelAnimationFrame(anim); pop.textContent = ''; land0();
-  const n = sel, shape = shapes[SHAPE[n] || n], c = center(n), b = box(), u = b[2] / svg.clientWidth;
+  const n = sel, c = center(n), b = box(), u = b[2] / svg.clientWidth;
   const cx = c.x, cy = c.y * TILT;
   const size = Math.max(c.w, c.h);
-  const scale = n === '인천공항' ? Math.max(1.25, b[2] * .13 / 40) : Math.max(1.12, Math.min(5, Math.min(b[2] * .36, b[3] * .42) / size));
+  const scale = n === '인천공항' || SPOT[n] ? Math.max(1.25, b[2] * .13 / 40) : Math.max(1.12, Math.min(5, Math.min(b[2] * .36, b[3] * .42) / size));
   const depth = 30 * u, lift = 34 * u, LAYERS = 18;
-  const d = shape.getAttribute('d');
+  const d = SPOT[n] ? disc(n, 20) : shapes[n].getAttribute('d');
   const shadow = el('path', {d, class: 'f3-shadow', 'fill-rule': 'evenodd'}, pop);
   const slabs = Array.from({length: LAYERS}, (_, i) => el('path', {d, 'fill-rule': 'evenodd', class: i === LAYERS - 1 ? 'f3-face' : 'f3-wall', 'data-n': n}, pop));
   if (!FARES[n]) { slabs[LAYERS - 1].classList.add('off'); }

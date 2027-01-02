@@ -146,6 +146,7 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
 })();
 </script>
 <style>.guide h3{font-size:19px;line-height:1.45;margin:28px 0 8px}.guide h3+p,.guide p.gp{color:var(--mute);margin:0 0 4px}</style>
+<link rel="stylesheet" href="fare3d.css">
 </head>
 <body>
 <header><div class="wrap">
@@ -209,7 +210,10 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
 <section class="alt" id="price"><div class="wrap">
  <h2 class="t">지역별 요금표</h2>
  <p class="lead">김해공항 기준 편도 요금입니다. 차량 1대 기준, 통행료 포함.</p>
+ <div id="fare3d" data-nolink="1"></div>
+ <details style="margin-top:20px"><summary style="cursor:pointer;font-weight:800;padding:14px 0">요금표 전체 글로 보기</summary>
  <table id="tbl"><thead><tr><th>지역</th><th>요금</th></tr></thead><tbody></tbody></table>
+ </details>
  <p class="note">※ 추가 탑승지(진행 방향 경유 1곳) +5,000원, 크게 돌아가는 경유 +10,000원. 표에 없는 지역은 전화·문자로 문의해 주세요.<br>※ 벤츠 스프린터 요금은 <a href="#cars" style="text-decoration:underline">차량 안내</a>에서 확인해 주세요.</p>
 </div></section>
 
@@ -296,9 +300,10 @@ footer{background:#121214;color:#9aa6bd;font-size:14px;padding:30px 0 90px;text-
 
 <script>
 const R=[
-["거제 옥포·고현",150000],["거제 장평·상동·수월·아주",160000],["거제 일운·지세포",170000],["거제 동부·남부·거제면",180000],
+["거제 옥포·고현",150000],["거제 장평·상동·수월·아주",160000],["거제 일운·지세포",170000],["거제 동부·남부·거제면",180000],["거제 저구·명사·여차 (최남단)",190000],["해운대",86000],
 ["창원 (구간별)",70000,90000],["마산 1권역 (합성·석전·구암·양덕·봉암동)",75000],["마산 2권역 (회성·산호·회원·교방·오동·합포·창·해운동 일부)",80000],["마산 3권역 (반월·문화·완월·자산·교원·문신·월영동)",85000],["진해 (구간별)",65000,80000],["양산 (구간별)",80000,100000],["울산 (구간별)",140000,170000],
-["진주 (구간별)",150000,170000],["사천",180000],["삼천포",220000],["하동",220000],["밀양",120000,130000],
+["진주 (구간별)",140000,170000],["사천",180000],["삼천포",220000],["하동",220000],["밀양",120000,130000],["합천",200000],
+["경주",150000],["대전",380000],["문경",350000],
 ["대구 (구간별)",150000,220000],["포항 (구간별)",190000,250000],["영천",220000],["구미",240000],["김천",260000],
 ["순천",260000],["광양",240000],["여수",280000],["목포 (구간별)",370000,390000],["안동 (구간별)",320000,340000]
 ];
@@ -387,5 +392,7 @@ getRows('https://raw.githubusercontent.com/ana930225-rgb/gimhae-pickup/main/revi
   });
 }).catch(()=>{$('review').hidden=true});
 </script>
+<script src="fare-data.js"></script>
+<script src="fare3d.js"></script>
 </body>
 </html>
